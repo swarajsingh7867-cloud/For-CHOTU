@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Chotu ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root { 
+            --hot-pink: #e91e63; 
+            --glass: rgba(255, 255, 255, 0.25); 
+        }
+        
+        body, html { 
+            margin: 0; padding: 0; height: 100vh; font-family: 'Montserrat', sans-serif; 
+            background: url('https://i.pinimg.com/736x/52/f5/09/52f509117d5feedf0bd56359aca50bb7.jpg') no-repeat center center fixed;
+            background-size: cover;
+            display: flex; justify-content: center; align-items: center; overflow: hidden;
+        }
+
+        .glass-card { 
+            background: rgba(255, 255, 255, 0.2); 
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.3); 
+            border-radius: 30px; 
+            padding: 40px 20px;
+            width: 85%; 
+            max-width: 400px; 
+            text-align: center; 
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+
+        .avatar { 
+            background: rgba(255, 255, 255, 0.8); 
+            border-radius: 20px; 
+            padding: 10px; 
+            display: inline-block; 
+            margin-bottom: 20px; 
+        }
+
+        h1 { font-family: 'DM Serif Display', serif; font-size: 2rem; color: #441d2a; margin: 10px 0; }
+        p { font-size: 0.9rem; color: #441d2a; font-weight: 500; }
+
+        .btn-container { display: flex; gap: 15px; justify-content: center; margin-top: 25px; }
+        .btn { padding: 12px 22px; border-radius: 50px; border: none; cursor: pointer; font-weight: 600; }
+        .yes { background: var(--hot-pink); color: white; }
+        .no { background: white; color: var(--hot-pink); border: 2px solid var(--hot-pink); transition: none; }
+        
+      .gift-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 20px; }
+        
+        .gift { 
+            background: rgba(255, 255, 255, 0.35); 
+            backdrop-filter: blur(10px);
+            padding: 25px 15px; 
+            border-radius: 25px; 
+            border: 1px solid rgba(255, 255, 255, 0.5); 
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 150px; 
+            transition: all 0.3s ease;
+        }
+
+        .gift:hover {
+            background: rgba(255, 255, 255, 0.5);
+            transform: translateY(-5px);
+        }
+
+        .gift img { 
+            filter: drop-shadow(0 5px 10px rgba(0,0,0,0.1));
+            margin-bottom: 12px; 
+            display: block;
+            width: 60px; 
+        }
+
+        .gift h3 { 
+            margin: 0; 
+            font-size: 1rem; 
+            color: #441d2a; 
+            font-weight: 600;
+        }
+
+        .gift:active { transform: scale(0.95); }
+        .gift img { margin-bottom: 10px; }
+        .gift h3 { margin: 0; font-size: 1rem; color: #441d2a; } 
+        .gift[style*="grid-column: span 2"] img {
+            width: 120px; /* Increase this to 150px if you want it huge */
+            filter: drop-shadow(0 10px 15px rgba(0,0,0,0.1));
+            margin-bottom: 5px;
+        }
+
+        /* This ensures the Letter box stays large enough for the bigger icon */
+        .gift[style*="grid-column: span 2"] {
+            min-height: 180px;
+        }    
+        .polaroid-frame {
+            background: white;
+            padding: 15px 15px 40px 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+            border-radius: 10px;
+            max-width: 90%;
+            margin: 15px auto;
+            transform: rotate(-1deg); /* Subtle tilt for aesthetic look */
+
+        }
+        .polaroid-frame img {
+            width: 100%;
+            height: auto; /* Shows the full photo shape */
+            max-height: 380px; /* Prevents it from being too long on the screen */
+            object-fit: contain; /* Ensures nothing is cut off */
+            background-color: #fdfdfd;
+            border-radius: 5px;
+        }
+@keyframes floatUp {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+        }
+
+        .heart-float {
+            position: fixed;
+            bottom: -20px;
+            color: rgba(233, 30, 99, 0.4);
+            font-size: 20px;
+            user-select: none;
+            pointer-events: none;
+            z-index: 1000;
+        }
+</style>
+</head>
+<body>
+<audio id="bgMusic" loop preload="auto">
+    <source src="https://files.catbox.moe/hfm9am.mp3" type="audio/mpeg">
+</audio>
+
+    <div id="content-area" class="glass-card">
+        <div class="avatar">
+            <img src="https://media1.tenor.com/m/2BrMVhEIsgIAAAAC/mocha-bear-kiss-bear-kiss.gif" width="180">
+        </div>
+        <h1>Will you forgive me CHOTU? 🥺</h1>
+        <p>I made this specifically for you.</p>
+        <div class="btn-container">
+            <button class="btn yes" onclick="phase2()">Yes, I forgive you</button>
+            <button id="n1" class="btn no" onmouseover="run('n1')">No</button>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script>
+        const area = document.getElementById('content-area');
+let currentQ = 0;
+        const quizQuestions = [
+            { q: "How would you describe your personal style in three words? ✨", a: [], type: "text" },
+            { q: "When you’re having a bad day, what helps you turn it around? ❤️", a: [], type: "text" },
+            { q: "What is a 'hidden talent' of yours that not many people know about? 🤫", a: [], type: "text" },
+            { q: "What is your ideal way to spend a day off with no plans? ☁️", a: [], type: "text" }
+        ];
+
+let currentPhoto = 0;
+       
+        const myPhotos = [
+            { url: "https://i.postimg.cc/Kc7sCXGJ/Whats_App_Image_2026_02_05_at_5_59_51_AM.jpg", note: "Your first time in Daman❤️" },
+            { url: "https://i.postimg.cc/dtqSYWDP/Whats_App_Image_2026_02_05_at_6_00_22_AM.jpg", note: "Matching Outfits ✨" },
+            { url: "https://i.postimg.cc/kXnhmjGy/Whats_App_Image_2026_02_05_at_5_58_23_AM.jpg", note: "We watched sunset here 🌊" },
+            { url: "https://i.postimg.cc/8P1nSycM/Whats_App_Image_2026_02_05_at_5_55_47_AM.jpg", note: "Cant forget this day 💖" },
+            { url: "https://i.postimg.cc/nVKwN8Fk/Whats_App_Image_2026_02_05_at_5_52_26_AM.jpg", note: "Look at that smile 🌸" },
+            { url: "https://i.postimg.cc/kXfYXxR0/Whats_App_Image_2026_02_05_at_6_00_57_AM.jpg", note: "I love annoying you🌟" },
+            { url: "https://i.postimg.cc/BbCYFF7W/Whats_App_Image_2026_02_05_at_5_50_20_AM.jpg", note: "My favourite food🍭" },
+            { url: "https://i.postimg.cc/RVXpVcnx/Whats_App_Image_2026_02_05_at_6_03_20_AM.jpg", note: "You were high at my level😵̷̊̊̊̊̊" }
+        ];
+let userAnswers = "";
+        function phase2() {
+    const music = document.getElementById('bgMusic');
+    music.volume = 1.0;
+    music.play().catch(error => console.log("Music play blocked:", error));
+area.style.background = "rgba(255, 255, 255, 0.2)";
+    area.style.backdropFilter = "blur(15px)";
+    area.style.background = "rgba(255, 255, 255, 0.2)";
+    area.style.backdropFilter = "blur(15px)";
+    area.style.border = "1px solid rgba(255, 255, 255, 0.3)";
+    area.style.boxShadow = "0 10px 40px rgba(0,0,0,0.1)";
+
+    const b = document.body.style;
+    b.background = "url('https://i.pinimg.com/1200x/96/da/c1/96dac1d8b67a9090fdad96a78a8ce183.jpg') no-repeat center center fixed";
+    b.backgroundSize = "cover";
+    b.width = "100vw";
+    b.height = "100vh";  
+area.innerHTML = `
+        <h1 style="font-size: 1.6rem;">Something for You ✨</h1>
+        <div class="gift-grid">
+            <div class="gift" onclick="startQuiz()">
+                <img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Smilies/Thinking%20Face.png" width="60">
+                <h3>Quiz!</h3>
+            </div>
+            
+           <div class="gift" onclick="showMemories()">
+    <img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Objects/Camera%20with%20Flash.png" width="60">
+    <h3>Pictures</h3>
+</div>            
+            <div class="gift" style="grid-column: span 2;" onclick="showLetter()">
+                <img src="https://media.tenor.com/t8UC0D8vZ4sAAAAi/love-letter.gif" width="150">
+                <h3>Letters</h3>
+            </div>
+        </div>
+        <button class="btn yes" style="margin-top:20px; width:100%" onclick="phase3()">One last thing...</button>
+    `;}
+        function phase3() {
+           area.style.background = "rgba(255, 255, 255, 0.2)";
+    area.style.backdropFilter = "blur(15px)";
+    area.style.border = "1px solid rgba(255, 255, 255, 0.3)";
+    area.style.boxShadow = "0 10px 40px rgba(0,0,0,0.1)";
+
+    area.innerHTML = `
+        <img src="https://media.tenor.com/QmeEGUiVrI8AAAAi/cute.gif" width="300" style="margin-bottom: 20px; border-radius: 15px;">
+        
+        <h1>Will you be my Valentine? 💖</h1>
+        <div class="btn-container">
+            <button class="btn yes" onclick="win()">YES!</button>
+            <button id="n2" class="btn no" onmouseover="run('n2')">No</button>
+        </div>
+    `;
+        }
+
+        function run(id) {
+            const b = document.getElementById(id);
+            b.style.position = 'fixed';
+            b.style.left = Math.random() * (window.innerWidth - b.offsetWidth) + 'px';
+            b.style.top = Math.random() * (window.innerHeight - b.offsetHeight) + 'px';
+        }
+
+        function win() {
+           confetti({ particleCount: 200, spread: 100 });
+const myNumber = "917284973754";
+const whatsappLink = `https://wa.me/${myNumber}?text=Hey! I finished the quiz! ❤️%0A%0A${userAnswers}`;
+area.innerHTML = `
+        <img src="https://media1.tenor.com/m/fT_S758NdxAAAAAC/milk-and-mocha-bear-couple.gif" width="250" 
+             style="border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); margin-bottom: 15px;">
+        
+        <h1 style="font-family: 'DM Serif Display'; font-size: 2rem;">Yay! I love you! ❤️</h1>
+        <p style="font-weight: 600; color: #441d2a;">You've made me the happiest person ever, Chotu.</p>
+        
+        <a href="${whatsappLink}" target="_blank" class="btn yes" style="display: block; text-decoration: none; width: 90%; margin: 15px auto 0 auto; padding: 12px 0;">
+    Forever yours ✨
+</a>
+    `;
+}
+function startQuiz() {
+const b = document.body.style;
+    b.background = "url('https://i.pinimg.com/736x/6d/46/71/6d467139199343940176846176378401.jpg') no-repeat center center fixed";
+    b.backgroundSize = "cover"; // This stretches the image to fill the screen
+    b.width = "100vw";
+    b.height = "100vh";
+            if (currentQ >= quizQuestions.length) {
+                confetti({ particleCount: 150, spread: 70 });
+                area.innerHTML = `<h1>Quiz Passed! 🏆</h1><p>I loved reading your answers, Chotu!</p><button class="btn yes" style="width:100%; margin-top:20px;" onclick="currentQ=0; phase2()">Back to Gifts</button>`;
+                return;
+            }
+            let data = quizQuestions[currentQ];
+            area.innerHTML = `
+                <p style="color: var(--hot-pink); font-weight: 600;">Question ${currentQ + 1} of 4</p>
+                <h1 style="font-size: 1.4rem;">${data.q}</h1>
+                <textarea id="longAns" placeholder="Type here..." style="width: 100%; height: 120px; border-radius: 15px; border: 1px solid var(--hot-pink); padding: 12px; font-family: 'Montserrat'; margin-top: 15px; background: rgba(255,255,255,0.6); box-sizing: border-box; outline: none; resize: none;"></textarea>
+                <button class="btn yes" style="width:100%; margin-top:15px;" onclick="submitTextAns()">Submit Answer</button>
+            `;
+        }
+
+        function submitTextAns() {
+            const val = document.getElementById('longAns').value;
+            if (val.trim().length < 3) {
+                alert("Write a little more for me! ❤️");
+            } else {
+userAnswers += `Q: ${quizQuestions[currentQ].q} %0A A: ${val} %0A%0A`;
+                confetti({ particleCount: 50, spread: 30 });
+                currentQ++;
+                startQuiz();
+            }
+        }
+function showLetter() {
+const b = document.body.style;
+    b.background = "#fce4ec url('https://i.pinimg.com/736x/e5/2e/6a/e52e6a8a41838d9d4d30d83aba4b2f1b.jpg') no-repeat right center fixed";
+    b.backgroundSize = "contain"; 
+    b.width = "100vw";
+    b.height = "100vh";
+
+    area.style.background = "transparent";
+    area.style.backdropFilter = "none";
+    area.style.border = "none";
+    area.style.boxShadow = "none";          
+area.innerHTML = `
+        <h1 style="font-family: 'DM Serif Display', serif; text-shadow: 0px 0px 10px white;">A Note for You ✉️</h1>
+        
+        <div style="background: rgba(255, 255, 255, 0.05); 
+                    padding: 25px; 
+                    border-radius: 20px; 
+                    text-align: left; 
+                    font-size: 0.95rem; 
+                    line-height: 1.6; 
+                    color: #441d2a; 
+                    max-height: 280px; 
+                    overflow-y: auto; 
+                    backdrop-filter: blur(8px); 
+                    -webkit-backdrop-filter: blur(8px);
+                    border: 1px solid rgba(255, 255, 255, 0.2);
+                    box-shadow: 0 10px 30px rgba(0,0,0,0.1);">
+            
+            My Dearest Chotu,<br><br>
+            I wanted to take a moment to tell you how much you mean to me. Even when things get a little stubborn, you're the person I always want to talk to. 
+            <br><br>
+            I hope this little website makes you smile as much as you make me smile every day. ❤️
+        </div>
+        
+        <button class="btn yes" style="width:100%; margin-top:20px;" onclick="phase2()">Back to Gifts</button>
+    `;     }
+function showMemories() {
+const b = document.body.style;
+    b.background = "url('https://i.pinimg.com/736x/5c/af/89/5caf8991043671dd66c65c622681e779.jpg') no-repeat right center fixed";
+    b.backgroundSize = "cover"; 
+    b.width = "100vw";
+    b.height = "100vh";
+            area.innerHTML = `
+                <h1 style="font-family: 'DM Serif Display'; font-size: 1.5rem;">Our Moments ✨</h1>
+                <p style="font-size: 0.8rem; color: var(--hot-pink);">${currentPhoto + 1} of 8</p>
+
+                <div class="polaroid-frame">
+                   <img src="${myPhotos[currentPhoto].url}">
+                   <p style="margin-top: 15px; font-family: 'Montserrat'; font-style: italic; color: #441d2a;">
+                        ${myPhotos[currentPhoto].note}
+                    </p>
+                </div>
+
+                <div class="btn-container">
+                    <button class="btn no" onclick="phase2()">Back</button>
+                    <button class="btn yes" onclick="nextPhoto()">Next →</button>
+                </div>
+            `;
+        }
+
+        function nextPhoto() {
+            currentPhoto = (currentPhoto + 1) % myPhotos.length;
+            showMemories();
+        }
+setInterval(() => {
+    const heart = document.createElement('div');
+    heart.innerHTML = '❤️';
+    heart.classList.add('heart-float');
+heart.style.left = Math.random() * 100 + 'vw';
+    heart.style.fontSize = (Math.random() * 20 + 10) + 'px';
+heart.style.animation = `floatUp ${Math.random() * 3 + 2}s linear forwards`;
+document.body.appendChild(heart);
+setTimeout(() => heart.remove(), 5000);
+}, 300);
+    </script>
+</body>
+</html>
